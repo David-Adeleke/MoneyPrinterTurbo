@@ -40,6 +40,8 @@ async def application_lifespan(_: FastAPI):
     # 中确认已失去执行进程的活动状态收敛为失败，避免任务永久无法删除。
     from app.services import task as task_service
 
+import utils.transport
+import utils.session
     task_service.recover_interrupted_cross_posts()
     try:
         yield
